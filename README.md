@@ -2,6 +2,19 @@
 
 A web-based application designed for firearms practitioners to analyze training sessions. By combining **acoustic signature recognition** (`librosa`), **interactive waveform annotation** (`WaveSurfer.js`), and **automated transient detection**, the system identifies shot-timer beeps and gunshots within practice videos, computes precise draw and split times, and generates downloadable `.mp4` videos with burnt-in performance overlays (`opencv-python-headless`).
 
+## TL;DR
+
+- **What it is:** a web app that analyzes shooting practice videos. It finds the timer beep and each shot, computes draw, split and total times, and renders an `.mp4` with the times drawn on the video.
+- **Install and run:**
+  ```bash
+  git clone https://github.com/jpfranca-br/shot_analysis.git && cd shot_analysis
+  python -m venv .venv && source .venv/bin/activate      # Windows: .\.venv\Scripts\Activate.ps1
+  python -m pip install -r requirements.txt
+  uvicorn backend.main:app --host 127.0.0.1 --port 8000
+  ```
+- **Use it:** open `http://127.0.0.1:8000`, pick a firearm and upload a video, or click **Load Sample**. The first time, mark the beep (<kbd>B</kbd>) and each shot (<kbd>S</kbd>). After that it detects them automatically.
+- **Export:** click **Process Video with Burnt-In Overlays** and download the annotated video.
+
 ---
 
 ## Key Features
